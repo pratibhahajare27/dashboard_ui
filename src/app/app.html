@@ -1,0 +1,73 @@
+<mat-sidenav-container class="sidenav-container">
+	<mat-sidenav mode="side" opened class="sidenav">
+		<h2 class="app-title">Billing App</h2>
+		<mat-nav-list>
+			<mat-list-item>
+				<mat-icon>dashboard</mat-icon>
+				<span>Dashboard</span>
+			</mat-list-item>
+			<mat-list-item>
+				<mat-icon>receipt_long</mat-icon>
+				<span>Billing</span>
+			</mat-list-item>
+			<mat-list-item>
+				<mat-icon>people</mat-icon>
+				<span>Customers</span>
+			</mat-list-item>
+		</mat-nav-list>
+	</mat-sidenav>
+
+	<mat-sidenav-content>
+		<mat-toolbar color="primary">
+			<span>Dashboard</span>
+			<span class="spacer"></span>
+			<mat-icon>account_circle</mat-icon>
+		</mat-toolbar>
+
+		<div class="dashboard-container">
+			<div class="cards">
+				<mat-card>
+					<h4>Cash Sale (Today)</h4>
+					<p>₹{{cashSale}}</p>
+				</mat-card>
+				<mat-card>
+					<h4>Credit Sale (Today)</h4>
+					<p>₹{{creditSale}}</p>
+				</mat-card>
+				<mat-card class="highlight-blue">
+					<h4>This Month Revenue</h4>
+					<p>₹{{thisMonthRevenue}}</p>
+				</mat-card>
+				<mat-card>
+					<h4>Customers</h4>
+					<p>{{customers}}</p>
+				</mat-card>
+				<mat-card>
+					<h4>Customers</h4>
+					<p>{{customers}}</p>
+				</mat-card>
+				<mat-card class="highlight-red">
+					<h4>Outstanding</h4>
+					<p>₹{{outstanding}}</p>
+				</mat-card>
+			</div>
+
+			<div class="quick-actions">
+				<h3>Quick Actions</h3>
+				<div class="actions-grid">
+					<button mat-raised-button *ngFor="let action of quickActions">
+						<mat-icon>{{action.icon}}</mat-icon>
+						{{action.name}}
+					</button>
+				</div>
+			</div>
+
+			<div class="monthly-sales">
+				<h3>Monthly Sales</h3>
+				<mat-card>
+					<p>Monthly Sales Chart Placeholder</p>
+				</mat-card>
+			</div>
+		</div>
+	</mat-sidenav-content>
+</mat-sidenav-container>
